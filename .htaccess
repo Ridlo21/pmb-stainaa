@@ -1,0 +1,19 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # 1. Blokir akses langsung ke file & folder sensitif Laravel
+    RewriteRule ^(\.env.*|\.git.*|composer\.(json|lock)|artisan|package(-lock)?\.json|phpunit\.xml|.*\.sql)$ - [F,L,NC]
+    RewriteRule ^(app|bootstrap|config|database|resources|routes|storage|tests|vendor)(/|$) - [F,L,NC]
+
+    # 2. Hilangkan /public dari URL jika diakses manual
+    RewriteCond %{THE_REQUEST} \s/+public/([^\s?]*) [NC]
+    RewriteRule ^ /%1 [R=301,L]
+
+    # 3. Arahkan semua request ke folder public/ (kecuali .well-known untuk SSL Hostinger)
+    RewriteCond %{REQUEST_URI} !^/\.well-known/
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Matikan directory listing
+Options -Indexes

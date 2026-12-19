@@ -1,0 +1,303 @@
+/* ==========================================================================
+   PMB STAINAA - Main Student Portal Stylesheet (assets_mhs)
+   ========================================================================== */
+
+:root {
+    --stainaa-gold: #20A464;       /* Accent / Hover states */
+    --stainaa-green: #0B6B3A;      /* Primary Brand / Main Buttons / Headers */
+    --stainaa-green-light: #e6f4ea;/* Background for alternating sections / cards */
+    --stainaa-dark: #212529;       /* Primary Text / Headings */
+    --stainaa-dark-rgb: 33, 37, 41;
+    --stainaa-brown: #198754;      /* Secondary Buttons / Badges */
+    --stainaa-bg: #FFFFFF;         /* Main Background */
+    --stainaa-white: #FFFFFF;      /* Text on dark backgrounds */
+    --stainaa-gray: #6C757D;       /* Secondary Text / Subtitles / Muted text */
+    --stainaa-light-gray: #f8f9fa; /* Subtle borders / Footer background */
+}
+
+/* Base & Typography */
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--stainaa-bg);
+    color: var(--stainaa-dark);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--stainaa-dark);
+}
+
+/* Header & Navigation */
+.pmb-navbar {
+    background-color: var(--stainaa-green);
+    box-shadow: 0 4px 20px rgba(var(--stainaa-dark-rgb), 0.05);
+}
+
+.pmb-brand-logo {
+    height: 34px;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(var(--stainaa-dark-rgb), 0.15));
+}
+
+.nav-link {
+    transition: all 0.2s ease;
+    padding: 4px 12px !important;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    color: var(--stainaa-white);
+}
+
+.nav-link:hover {
+    background-color: var(--stainaa-gold);
+    color: var(--stainaa-white);
+}
+
+.nav-link.active {
+    background-color: var(--stainaa-gold);
+    border-radius: 6px;
+    font-weight: 600;
+    color: var(--stainaa-white);
+}
+
+/* Disabled Navigation & Component States */
+.nav-link.is-disabled,
+.nav-link.disabled {
+    opacity: 0.45 !important;
+    pointer-events: none !important;
+    cursor: not-allowed !important;
+    color: var(--stainaa-white) !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    user-select: none;
+}
+
+.nav-link.is-disabled:hover,
+.nav-link.disabled:hover {
+    background-color: transparent !important;
+    color: var(--stainaa-white) !important;
+}
+
+.pointer-events-none {
+    pointer-events: none !important;
+}
+
+.cursor-not-allowed {
+    cursor: not-allowed !important;
+}
+
+/* Card Styles */
+.card-pmb {
+    background-color: var(--stainaa-bg);
+    border: 1px solid rgba(var(--stainaa-dark-rgb), 0.06);
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(var(--stainaa-dark-rgb), 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-pmb-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 24px rgba(var(--stainaa-dark-rgb), 0.06);
+}
+
+/* Stepper Component */
+.pmb-stepper {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.pmb-stepper::before {
+    content: '';
+    position: absolute;
+    top: 24px;
+    left: 5%;
+    right: 5%;
+    height: 4px;
+    background-color: var(--stainaa-green-light);
+    z-index: 1;
+}
+
+.pmb-step-item {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    flex: 1;
+}
+
+.pmb-step-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: var(--stainaa-bg);
+    border: 3px solid rgba(var(--stainaa-dark-rgb), 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--stainaa-gray);
+    transition: all 0.3s ease;
+}
+
+.pmb-step-item.active .pmb-step-circle {
+    background-color: var(--stainaa-green);
+    border-color: var(--stainaa-gold);
+    color: var(--stainaa-white);
+    box-shadow: 0 0 0 5px var(--stainaa-green-light);
+}
+
+.pmb-step-item.completed .pmb-step-circle {
+    background-color: var(--stainaa-brown);
+    border-color: var(--stainaa-brown);
+    color: var(--stainaa-white);
+}
+
+.pmb-step-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 8px;
+    color: var(--stainaa-gray);
+}
+
+.pmb-step-item.active .pmb-step-title,
+.pmb-step-item.completed .pmb-step-title {
+    color: var(--stainaa-dark);
+}
+
+/* Badges & Buttons */
+.btn-pmb {
+    background-color: var(--stainaa-green);
+    border-color: var(--stainaa-green);
+    color: var(--stainaa-white);
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 10px 20px;
+    transition: all 0.2s ease;
+}
+
+.btn-pmb:hover {
+    background-color: var(--stainaa-gold);
+    border-color: var(--stainaa-gold);
+    color: var(--stainaa-white);
+    transform: translateY(-1px);
+}
+
+.btn-pmb-accent {
+    background-color: var(--stainaa-brown);
+    border-color: var(--stainaa-brown);
+    color: var(--stainaa-white);
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 10px 20px;
+    transition: all 0.2s ease;
+}
+
+.btn-pmb-accent:hover {
+    background-color: var(--stainaa-green);
+    border-color: var(--stainaa-green);
+    color: var(--stainaa-white);
+}
+
+/* Form Controls */
+.form-control, .form-select {
+    border-radius: 10px;
+    padding: 10px 14px;
+    border: 1px solid rgba(var(--stainaa-dark-rgb), 0.15);
+    color: var(--stainaa-dark);
+    font-size: 0.95rem;
+    background-color: var(--stainaa-bg);
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--stainaa-green);
+    box-shadow: 0 0 0 4px var(--stainaa-green-light);
+}
+
+/* Print Styles */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    body {
+        background-color: var(--stainaa-white);
+    }
+    .card-pmb {
+        border: none;
+        box-shadow: none;
+    }
+}
+
+/* ==========================================================================
+   Multi-Step Form Navigation Tabs (#formTabs / .nav-pills)
+   ========================================================================== */
+#formTabs .nav-link,
+.nav-pills .nav-link {
+    color: var(--stainaa-gray);
+    background-color: transparent;
+    border: 1px solid transparent;
+    transition: all 0.2s ease-in-out;
+}
+
+#formTabs .nav-link i,
+.nav-pills .nav-link i {
+    transition: color 0.2s ease-in-out;
+}
+
+/* Inactive Tab Hover State: Transparent background, Solid Green border, Green text */
+#formTabs .nav-link:hover,
+.nav-pills .nav-link:hover {
+    background-color: transparent !important;
+    border: 1px solid var(--stainaa-green) !important;
+    color: var(--stainaa-green) !important;
+}
+
+/* Active State: Solid Green background, White text */
+#formTabs .nav-link.active,
+.nav-pills .nav-link.active {
+    background-color: var(--stainaa-green) !important;
+    border: 1px solid var(--stainaa-green) !important;
+    color: var(--stainaa-white) !important;
+}
+
+/* Active Tab Hover State: Transitions smoothly to transparent background, Solid Green border, Green text */
+#formTabs .nav-link.active:hover,
+.nav-pills .nav-link.active:hover {
+    background-color: transparent !important;
+    border: 1px solid var(--stainaa-green) !important;
+    color: var(--stainaa-green) !important;
+}
+
+#formTabs .nav-link:focus,
+#formTabs .nav-link:focus-visible {
+    box-shadow: 0 0 0 3px var(--stainaa-green-light);
+}
+
+/* ==========================================================================
+   Disabled Locked Action Buttons (.btn-disabled-locked)
+   ========================================================================== */
+.btn-disabled-locked {
+    opacity: 0.5 !important;
+    cursor: not-allowed !important;
+    pointer-events: none !important;
+    color: var(--stainaa-gray) !important;
+    border: 1px solid rgba(var(--stainaa-dark-rgb), 0.2) !important;
+    background-color: var(--stainaa-light-gray) !important;
+    box-shadow: none !important;
+    transform: none !important;
+    user-select: none;
+}
+
+.btn-disabled-locked:hover,
+.btn-disabled-locked:focus {
+    background-color: var(--stainaa-light-gray) !important;
+    border-color: rgba(var(--stainaa-dark-rgb), 0.2) !important;
+    color: var(--stainaa-gray) !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+
